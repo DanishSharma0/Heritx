@@ -9,7 +9,11 @@ services:
     name: heritx
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --no-input &&
+      python manage.py migrate &&
+      python manage.py shell -c "from heritage.models import State; from django.core.management import call_command; call_command('load_sample_data') if not State.objects.exists() else None"
     startCommand: gunicorn bharat_heritage.wsgi:application
     envVars:
       - key: DATABASE_URL
