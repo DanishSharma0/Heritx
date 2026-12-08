@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Pinned frontend assets for the Herix Django site",
+  "dependencies": {
+    "gsap": "3.15.1"
+  }
+}

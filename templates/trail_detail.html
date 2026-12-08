@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ trail.name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <a href="{% url 'trail_list' %}" class="small">&larr; My Heritage Trails</a>
+        <h1 class="mt-2">{{ trail.name }}</h1>
+        <p class="mb-0">Arrange saved heritage places by day. This itinerary is private to your account.</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'state_list' %}" class="btn btn-maroon">Browse states</a>
+        <a href="{% url 'monument_list' %}" class="btn btn-outline-maroon">Browse monuments</a>
+        <a href="{% url 'india_map' %}" class="btn btn-saffron">Explore the map</a>
+    </div>
+
+    {% regroup trail.stops.all by day_number as itinerary_days %}
+    {% for day in itinerary_days %}
+    <section class="mb-5">
+        <h3 class="sub-title">Day {{ day.grouper }}</h3>
+        <div class="row g-3">
+            {% for stop in day.list %}
+            <div class="col-md-6">
+                <div class="info-panel h-100">
+                    {% if stop.content_object %}
+                    <h5><a href="{{ stop.content_object.get_absolute_url }}">{{ stop.content_object }}</a></h5>
+                    {% else %}
+                    <h5>Heritage record unavailable</h5>
+                    {% endif %}
+                    <form method="post" action="{% url 'trail_remove_stop' trail.pk stop.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-maroon">Remove from trail</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% empty %}
+    <div class="info-panel">
+        <h3 class="sub-title">Your itinerary is empty</h3>
+        <p>Add states, festivals, monuments, food, or cultural records from their detail pages.</p>
+        <a href="{% url 'search' %}" class="btn btn-maroon">Find heritage records</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

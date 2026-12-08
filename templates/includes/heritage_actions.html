@@ -1,0 +1,31 @@
+<div class="info-panel mt-4">
+    <h5>&#128205; Plan or improve this entry</h5>
+    {% if user.is_authenticated %}
+        {% if user_has_trails %}
+        <form method="post" action="{% url 'trail_add_item' item_type item.pk %}" class="mb-3">
+            {% csrf_token %}
+            <div class="mb-2">
+                <label class="form-label" for="{{ trail_form.trail.id_for_label }}">Add to trail</label>
+                {{ trail_form.trail }}
+                {% if trail_form.trail.errors %}<div class="field-error">{{ trail_form.trail.errors }}</div>{% endif %}
+            </div>
+            <div class="mb-2">
+                <label class="form-label" for="{{ trail_form.day_number.id_for_label }}">Day number</label>
+                {{ trail_form.day_number }}
+                {% if trail_form.day_number.errors %}<div class="field-error">{{ trail_form.day_number.errors }}</div>{% endif %}
+            </div>
+            <button type="submit" class="btn btn-sm btn-maroon">Add to itinerary</button>
+        </form>
+        {% else %}
+        <p class="small">Create a trail before saving places to an itinerary.</p>
+        <a href="{% url 'trail_list' %}" class="btn btn-sm btn-maroon mb-3">Create a trail</a>
+        {% endif %}
+    {% else %}
+    <p class="small">Sign in to save this entry to a personal heritage trail.</p>
+    <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="btn btn-sm btn-maroon mb-3">Log in</a>
+    {% endif %}
+    <hr>
+    <p class="small mb-2">Know something we should add or correct?</p>
+    <a href="{% url 'contribution_submit' %}?target_type={{ contribution_type }}&amp;target_name={{ item.name|urlencode }}&amp;contribution_type=correction"
+       class="btn btn-sm btn-outline-maroon">Suggest an update or local story</a>
+</div>

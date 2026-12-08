@@ -1,0 +1,13 @@
+{% load static %}
+<div class="auth-side d-flex flex-column justify-content-end">
+    <img class="auth-panel-image" src="{% get_media_prefix %}site/auth-ghats.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <a class="auth-brand" href="{% url 'home' %}" aria-label="Herix home">
+        <img src="{% static 'images/herix-logo.png' %}?v=1" alt="" aria-hidden="true">
+        <span>HERIX</span>
+    </a>
+    <div class="auth-side-copy">
+        <p class="auth-eyebrow">INDIA'S LIVING HERITAGE</p>
+        <h2>Every story brings India to life.</h2>
+        <p>Discover the festivals, traditions and timeless artistry woven through our culture.</p>
+    </div>
+</div>
