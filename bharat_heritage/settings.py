@@ -122,7 +122,10 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, site images)
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+    ('media', BASE_DIR / 'media'),
+]
 STATIC_ROOT = BASE_DIR / 'staticfiles'   # used only by "collectstatic"
 STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
@@ -132,7 +135,7 @@ STORAGES = {
 }
 
 # Media files (images uploaded through the admin panel)
-MEDIA_URL = '/media/'
+MEDIA_URL = f'{STATIC_URL}media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

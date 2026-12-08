@@ -228,6 +228,17 @@ class MapAndChatbotTests(TestCase):
         self.kerala.image = 'states/does-not-exist.jpg'
         self.assertIn('placeholder.jpg', photo_url(self.kerala))
 
+    def test_bundled_media_is_collectable_and_uses_static_url(self):
+        import os
+        from django.conf import settings
+        from django.contrib.staticfiles import finders
+        from heritage.templatetags.heritage_extras import photo_url
+
+        self.kerala.image = 'states/kerala.jpg'
+        self.assertTrue(finders.find(os.path.join('media', 'states', 'kerala.jpg')))
+        self.assertEqual(photo_url(self.kerala), '/static/media/states/kerala.jpg')
+        self.assertEqual(settings.MEDIA_URL, '/static/media/')
+
 
 class TrailContributionAndVisitorTests(TestCase):
 

@@ -248,7 +248,8 @@ custom admin (fieldsets, inlines, actions) · custom management commands · auto
   under each image. Keep these credits if you publish the site.
 - Map boundaries: see `IMAGE_SOURCES.md`. India's official boundaries are published by the Survey of
   India; if your institution requires an official map, download one and use `--map-file`.
-- For deployment, set `DEBUG = False`, change `SECRET_KEY`, set `ALLOWED_HOSTS`, run `collectstatic`
-  and serve `media/` through your web server.
+- For deployment, set `DEBUG = False`, provide a secure `SECRET_KEY`, configure `ALLOWED_HOSTS`,
+  and run `collectstatic`. Bundled photos are collected under `/static/media/` for static serving.
+  User-uploaded media needs persistent object storage or a persistent media volume in production.
 
 *Made with ❤ for India's heritage – Vasudhaiva Kutumbakam.*
